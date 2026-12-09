@@ -64,6 +64,11 @@ def gate_problems(text):
         problems.append("entry must be a single line")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         problems.append("entry contains control characters")
+    # Revision after the first local check: the brief asks for one
+    # sentence, so reject a second sentence-ending mark outright
+    # instead of relying on the line staying single by accident.
+    if sum(text.count(mark) for mark in ".!?") != 1 or not text.endswith("."):
+        problems.append("entry must be exactly one sentence ending in a period")
     return problems
 
 
